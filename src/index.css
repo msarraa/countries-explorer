@@ -1,0 +1,643 @@
+/* ================================
+   Theme variables
+================================ */
+:root {
+  --text: #111827;
+  --text-muted: #6b7280;
+  --heading: #08060d;
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --border: #e5e7eb;
+  --accent: #6d28d9;
+  --shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+/* ================================
+   Global reset
+================================ */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+a {
+  color: var(--accent);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ================================
+   App layout
+================================ */
+#root {
+  min-height: 100vh;
+}
+
+main {
+  width: min(1200px, 100% - 32px);
+  margin: 0 auto;
+  padding: 40px 0;
+}
+
+/* ================================
+   App header
+================================ */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 18px 32px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.logo,
+.app-header a {
+  color: var(--heading);
+  text-decoration: none;
+  font-weight: 800;
+}
+
+nav {
+  display: flex;
+  gap: 12px;
+}
+
+nav a {
+  padding: 8px 12px;
+  border-radius: 999px;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-weight: 800;
+}
+
+nav a:hover {
+  background: #f3f4f6;
+  color: var(--heading);
+}
+
+/* ================================
+   Typography
+================================ */
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  color: var(--heading);
+  font-size: clamp(40px, 7vw, 72px);
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  margin-bottom: 16px;
+}
+
+h2 {
+  color: var(--heading);
+  font-size: 24px;
+  line-height: 1.1;
+}
+
+
+/* ================================
+   Page hero
+================================ */
+.page-hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 24px;
+  margin-bottom: 32px;
+  padding: 40px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+}
+
+.page-kicker {
+  margin: 0 0 8px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.page-hero h1 {
+  margin: 0;
+}
+
+.page-summary {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* ================================
+   Country filters
+================================ */
+.country-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  margin-bottom: 36px;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+}
+
+.country-filters__field {
+  display: grid;
+  gap: 8px;
+}
+
+.country-filters__label {
+  color: #374151;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+}
+
+.country-filters input,
+.country-filters select {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 16px;
+  background: white;
+  color: #111827;
+  font: inherit;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.country-filters input:focus,
+.country-filters select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(109, 40, 217, 0.12);
+}
+
+.country-filters input::placeholder {
+  color: #9ca3af;
+}
+
+/* ================================
+   Countries grid
+================================ */
+.country-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+/* ================================
+   Country card
+================================ */
+.country-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.country-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+}
+
+.country-card_Link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.country-card_Link * {
+  text-decoration: none;
+}
+.country-card_flag,
+.country-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  background: #f3f4f6;
+}
+
+.country-card_content,
+.country-card div {
+  padding: 20px;
+}
+
+.country-card_title {
+  margin-bottom: 8px;
+  margin: 0 0 14px;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--heading);
+}
+
+/* ================================
+   Card badges
+================================ */
+.country-card_badges {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+
+.country-card_population {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+
+  margin: 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  
+}
+
+.country-card_population span {
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+
+}
+
+.country-card_population strong {
+color: var(--heading);
+  font-size: 18px;
+  color: var(--heading);
+}
+
+.country-card_visited {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+
+  min-height: 28px;
+
+  padding: 0 10px;
+
+  border-radius: 999px;
+
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+
+  color: #166534;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  line-height: 1;
+}
+
+.country-card_visited-icon {
+  display: inline-grid;
+  place-items: center;
+
+  width: 14px;
+  height: 14px;
+
+  border-radius: 50%;
+
+  background: #22c55e;
+  color: white;
+
+  font-size: 9px;
+  font-weight: 900;
+
+  flex-shrink: 0;
+}
+
+.country-card_visited span:last-child {
+  letter-spacing: 0.02em;
+}
+
+/* ================================
+   Region badges
+================================ */
+.region-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 34px;
+
+  margin-bottom: 10px;
+  padding: 0px 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.region-badge--africa {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.region-badge--americas {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.region-badge--asia {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.region-badge--europe {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.region-badge--oceania {
+  background: #ede9fe;
+  color: #5b21b6;
+}
+
+.region-badge--antarctic {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+/* ================================
+   Country details page
+================================ */
+.details-page {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 40px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.details-layout {
+  display: grid;
+  grid-template-columns: minmax(320px, 480px) minmax(0, 1fr);
+  gap: 72px;
+  align-items: start;
+}
+
+.details-flag {
+  width: 100%;
+  border-radius: 24px;
+  background: #f3f4f6;
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.16);
+}
+
+.details-content {
+  min-width: 0;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: #2563eb;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.details-content h1 {
+  margin: 0 0 12px;
+  font-size: clamp(48px, 7vw, 80px);
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+}
+
+.details-official-name {
+  margin: 0 0 36px;
+  color: var(--text-muted);
+  font-size: 20px;
+}
+
+.visited-button {
+  display: inline-flex;
+  justify-content: center;
+  margin-bottom: 32px;
+  padding: 12px 18px;
+  border: 1px solid #d1d5db;
+  border-radius: 999px;
+  background: white;
+  color: #111827;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.visited-button:hover {
+  background: #f3f4f6;
+}
+
+.visited-button.is-visited {
+  border-color: #16a34a;
+  background: #dcfce7;
+  color: #166534;
+}
+
+.visited-status {
+  margin: 12px 0 32px;
+  color: #6b7280;
+  font-weight: 600;
+}
+
+/* ================================
+   Country details list
+================================ */
+.details-list {
+  display: grid;
+  gap: 18px;
+  margin: 0 0 36px;
+}
+
+.details-list div {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.details-list dt {
+  font-weight: 800;
+  color: #374151;
+}
+
+.details-list dd {
+  margin: 0;
+  line-height: 1.5;
+  color: #111827;
+}
+
+.map-link {
+  display: inline-flex;
+  font-weight: 800;
+}
+
+
+
+
+/* ================================
+   Loading, error and empty states
+================================ */
+.state-card {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 48px 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.state-card h2 {
+  margin: 0;
+}
+
+.state-card p {
+  max-width: 420px;
+  color: var(--text-muted);
+}
+
+.state-card--error {
+  border-color: #fecaca;
+  background: #fef2f2;
+}
+
+.state-card--empty {
+  border-style: dashed;
+}
+
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 4px solid #e5e7eb;
+  border-top-color: var(--accent);
+  border-radius: 999px;
+  animation: spin 0.8s linear infinite;
+}
+
+.empty-state {
+  padding: 48px;
+  border: 1px dashed var(--border);
+  border-radius: 24px;
+  background: var(--surface);
+  text-align: center;
+}
+
+.empty-state h2 {
+  margin-bottom: 8px;
+}
+
+.empty-state p {
+  color: var(--text-muted);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+
+/* ================================
+   Visited badge
+================================ */
+.visited-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+
+  background: #dcfce7;
+  color: #166534;
+
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* ================================
+   Mobile layout
+================================ */
+@media (max-width: 900px) {
+  main {
+    width: min(100% - 24px, 1200px);
+    padding: 32px 0;
+  }
+
+
+  .details-layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .details-content h1 {
+    font-size: clamp(40px, 14vw, 64px);
+  }
+
+  .page-hero {
+  display: block;
+  padding: 28px 20px;
+}
+
+.page-summary {
+  margin-top: 16px;
+}
+
+}
+
+@media (max-width: 600px) {
+  .app-header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+  }
+
+  .app-header nav {
+    display: flex;
+    gap: 8px;
+  }
+
+  .app-header nav a {
+    padding: 8px 12px;
+    border-radius: 999px;
+    background: #f3f4f6;
+  }
+}
